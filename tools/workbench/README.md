@@ -30,6 +30,8 @@ python tools/workbench/run.py --engine base=C:/Workspace/bar/engine-base/spring.
     --only mass_move_500 --reps 3
 ```
 
+The runner starts every engine with `--background-window`: the window opens without focus, behind the others, so it neither interrupts work on the desktop nor has the desktop's pointer disturb the UI scenarios (do not click it during a run).
+
 `--data-dir` must contain `games/BAR.sdd` (the game checkout or a link to it) and the map (`--map`, default `Red Comet Remake 1.8`).
 
 ## What a run does

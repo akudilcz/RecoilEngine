@@ -154,6 +154,10 @@ def prepare_cell(cell, args, out_root, scenarios=None, write_dir=None, shard_nam
     cmd = [
         cell.exe,
         "--isolation", "--write-dir", write_dir or args.data_dir,
+        # no focus and behind other windows: a focused window with BAR's "contain mouse"
+        # grab traps the user's pointer inside it, where it edge-scrolls the camera away
+        # from what a UI scenario is about to click (ui_lowfps box select: 0/12)
+        "--background-window",
         "--config", config_path,
         "--workbench", ",".join(scenarios) if scenarios else args.only,
         "--workbench-out", os.path.join(base_dir, "results"),

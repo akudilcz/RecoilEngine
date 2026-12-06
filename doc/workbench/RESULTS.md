@@ -4,6 +4,14 @@ Headline measurements over time. Raw per-cell data lives in `tools/workbench/res
 
 Engines: **base** = upstream `e9d1993` + workbench only (fork branch `workbench-base`); **dev** = fork `master` (performance patches + reviewed community PRs + workbench); **nosim** = dev with our simulation performance patches reverted.
 
+## 2026-12-06: upstream merge (engine to upstream 2026-12-06, game and lobby to 2026-12-06); build for lemon's CPU
+
+Engine `20f18d5` plus the merged game, 1 repetition. Conflicts: `GameServer.cpp` (upstream merged our replay-port fix as #3460: theirs taken), `LuaOpenGL.cpp` (`gl.RenderToTexture` keeps restoring the framebuffer that was bound, over upstream's scene-target default), `test/CMakeLists.txt` (both sides' tests kept); game: `cmd_area_commands_filter_spec.lua` (upstream's spec taken, the widget is now identical to upstream's). Upstream #3708 added `CGlobalRendering::backgroundWindow` without a creg entry, which failed `testCreg`: registered as ignored on the fork.
+
+Headless, `--sim-speed max`: logic suite 744/744 (`unit_movement` 338, `ship_movement` 100, `weapon_range_all` 238, `air_attack` 18, `unit_behaviours` 41, `engine_regressions` 9), `sync_repro` identical over 2 repetitions, big_battle, mass_move_5000 and lategame_load 6/6. GUI smoke 31/31, with `ui_lowfps` 2/2 after the pointer fix (see FINDINGS). C++ tests 38/39 (`testUnitSync` fails on "duplicate base content", as on every lemon build). Game specs 3006 passed, 0 failed, 1 pending.
+
+The installed engine had been a generic x86-64 build (`-march=x86-64 -mtune=generic`, SSE2 only): the build dir's CMake cache had no `MARCH_FLAG`. It is now configured with `docker-build-v2/build.sh --configure linux -DMARCH_FLAG=native` (i9-14900K; play is local against AIs only, so it need not sync with other machines); the cache keeps the flag for later `--compile` runs. Logic 744/744 and smoke 31/31 were run on the native build; its speed was not measured this round.
+
 ## 2026-11-06: upstream merge and stability PR batch (engine to upstream 2026-11-06, game to 2026-11-06)
 
 Merged engine (`85a2b5f`) on the merged game. Logic suite 756/756, GUI smoke 27/27, big_battle, mass_move_5000 and lategame_load all pass, game Lua specs 2043 passed with 0 failures and 1 pending. C++ tests 34/35 on the merge before the PR batch (`testUnitSync` fails on "duplicate base content", the known install-dir issue) and not re-run after it. `sync_repro --seed 1234 --spectate`, 2 reps: same final checksum (`688a3b34`, frame 7127). Upstream's merged sim fixes change results on purpose, so this isn't comparable with earlier digests.
