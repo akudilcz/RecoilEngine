@@ -230,6 +230,7 @@ CR_REG_METADATA(CGlobalRendering, (
 
 	CR_IGNORED(fullScreen),
 	CR_IGNORED(borderless),
+	CR_IGNORED(backgroundWindow),
 
 	CR_IGNORED(underExternalDebug),
 	CR_IGNORED(forceDWMFlush),
